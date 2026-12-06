@@ -27,13 +27,19 @@ situation that should have been impossible.
 ## How main.ts works
 
 `main.ts` is a small Node 22 TypeScript program built only on the standard
-library. It holds the entry sentence as a fixed string, resolves the output
-folder from the `MAKEFUN_OUTPUT_DIR` environment variable (falling back to
-`/output` when that variable is not set), creates the folder if it does not
-already exist, and writes the sentence to `entry.txt` inside it. The file
-contains the sentence and nothing else: no trailing newline and no extra
-whitespace. There is no network access, no randomness, and no reading of
-input files, so every run produces exactly the same bytes.
+library. It holds the entry sentence as a fixed string, then checks that
+sentence against the competition's own rules before writing anything: the
+sentence must be between 1 and 280 characters long, must not be only white
+space, and must contain no newline characters. If any of those checks
+fails, the program stops immediately with an error message and writes no
+file, so a broken entry can never slip through silently. Once the checks
+pass, it resolves the output folder from the `MAKEFUN_OUTPUT_DIR`
+environment variable (falling back to `/output` when that variable is not
+set), creates the folder if it does not already exist, and writes the
+sentence to `entry.txt` inside it. The file contains the sentence and
+nothing else: no trailing newline and no extra whitespace. There is no
+network access, no randomness, and no reading of input files, so every run
+produces exactly the same bytes.
 
 ## How to run it
 
